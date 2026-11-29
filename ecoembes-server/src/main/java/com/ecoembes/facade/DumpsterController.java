@@ -95,31 +95,32 @@ public class DumpsterController {
 		return ResponseEntity.ok(usage);
 	}
 
-	// Cambiado de GET a POST: Swagger UI no permite enviar body en un GET
 	@Operation(
-		summary = "Check a dumpster status",
-		description = "Check the status of the dumpsters of a given postal code and date.",
-		responses = {
-			@ApiResponse(responseCode = "200", description = "OK: Returns the status of the dumpsters"),
-			@ApiResponse(responseCode = "401", description = "Unauthorized: Invalid token")
+			summary = "Check dumpsters status",
+			description = "Check the status of the dumpsters of a given postal code and date.",
+			responses = {
+				@ApiResponse(responseCode = "200", description = "OK: Returns the status of the dumpsters"),
+				@ApiResponse(responseCode = "400", description = "Bad Request: A date is required"),
+				@ApiResponse(responseCode = "401", description = "Unauthorized: Invalid token")
+			}
+		)
+		@GetMapping("/status")
+		public ResponseEntity<List<DumpsterDTO>> checkDumpsterStatus(
+				@Parameter(name = "token", description = "Authorization token obtained at login", required = true)
+				@RequestParam("token") String token,
+				@Parameter(name = "postalCode", description = "Postal code of the area to check", required = true, example = "48011")
+				@RequestParam("postalCode") int postalCode,
+				@Parameter(name = "date", description = "Date to check, ISO format (yyyy-MM-dd)", required = true, example = "2026-11-26")
+				@RequestParam("date") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+
+			authenticate(token);
+			Map<Dumpster, UsageRecord> found = dumpsterService.checkDumpsterStatus(postalCode, date);
+			List<DumpsterDTO> dumpsters = new ArrayList<>();
+			found.forEach((d, r) -> dumpsters.add(createDumpsterDTO(d, r)));
+
+			return ResponseEntity.ok(dumpsters);
 		}
-	)
-	@PostMapping("/status")
-	public ResponseEntity<List<DumpsterDTO>> checkDumpsterStatus(
-			@Parameter(name = "token", description = "Authorization token obtained at login", required = true)
-			@RequestParam("token") String token,
-			@io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Postal code and date to check", required = true)
-			@RequestBody DumpsterStatusDTO dsdto) {
-		authenticate(token);
-		// Si no llega fecha, el servicio responde 400 (antes: NullPointerException -> 500)
-		Map<Dumpster, UsageRecord> found = dumpsterService.checkDumpsterStatus(dsdto.getPostalCode(), dsdto.getDate());
-		// El DTO se construye con el registro DE ESE DIA, no con el estado actual del dumpster
-		List<DumpsterDTO> dumpsters = new ArrayList<>();
-		found.forEach((d, r) -> dumpsters.add(createDumpsterDTO(d, r)));
-
-		return ResponseEntity.ok(dumpsters);
-	}
-
+	
 	@Operation(
 			summary = "Add a usage record to a dumpster",
 			description = "Creates a new usage record (number of containers and fill level) for the given dumpster.",
