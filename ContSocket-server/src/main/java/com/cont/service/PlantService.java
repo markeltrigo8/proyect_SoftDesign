@@ -28,7 +28,7 @@ public class PlantService {
 	}
 
 	public synchronized Assignment registerAssignment(LocalDate date, int numDumpsters, int numContainers,
-			List<String> dumpsterIds) {
+			List<Integer> dumpsterIds) {
 		if (date == null) throw new RequestException(400, "A date is required");
 		if (dumpsterIds == null || dumpsterIds.isEmpty()) throw new RequestException(400, "At least one dumpster is required");
 		if (numDumpsters != dumpsterIds.size()) throw new RequestException(400, "numDumpsters does not match the number of ids");

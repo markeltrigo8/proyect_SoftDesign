@@ -8,9 +8,9 @@ public class Assignment {
 	private final LocalDate date;
 	private final int numDumpsters;
 	private final int numContainers;
-	private final List<String> dumpsterIds;
+	private final List<Integer> dumpsterIds;
 
-	public Assignment(Long id, LocalDate date, int numDumpsters, int numContainers, List<String> dumpsterIds) {
+	public Assignment(Long id, LocalDate date, int numDumpsters, int numContainers, List<Integer> dumpsterIds) {
 		this.id = id;
 		this.date = date;
 		this.numDumpsters = numDumpsters;
@@ -22,5 +22,5 @@ public class Assignment {
 	public LocalDate getDate() { return date; }
 	public int getNumDumpsters() { return numDumpsters; }
 	public int getNumContainers() { return numContainers; }
-	public List<String> getDumpsterIds() { return dumpsterIds; }
+	public List<Integer> getDumpsterIds() { return dumpsterIds; }
 }

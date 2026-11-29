@@ -16,7 +16,7 @@ public class InMemoryAssignmentRepository implements AssignmentRepository {
 	private final AtomicLong sequence = new AtomicLong();
 
 	@Override
-	public Assignment save(LocalDate date, int numDumpsters, int numContainers, List<String> dumpsterIds) {
+	public Assignment save(LocalDate date, int numDumpsters, int numContainers, List<Integer> dumpsterIds) {
 		Assignment a = new Assignment(sequence.incrementAndGet(), date, numDumpsters, numContainers, dumpsterIds);
 		assignments.add(a);
 		return a;
