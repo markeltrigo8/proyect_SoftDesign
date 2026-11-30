@@ -32,7 +32,7 @@ public class RecyclingPlantGateawayFactory {
 		return gateway;
 	}
 
-	// Aquí se decide qué canal usa cada planta. Ajusta la regla a tu caso.
+
 	private IRecyclingPlantGateaway build(RecyclingPlant plant) {
 		switch (plant.getId()) {
 		case 1:
